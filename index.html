@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>هو ولا لا — OMERTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ======================================================
+   CSS VARIABLES & RESET
+====================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #1c1610;
+  --bg-secondary: #231d14;
+  --bg-card: #2a2218;
+  --bg-card2: #32291c;
+  --accent-gold: #d4a843;
+  --accent-gold-dim: #8a6e2a;
+  --accent-gold-light: #f0c96a;
+  --accent-red: #9b1c1c;
+  --accent-red-bright: #e03030;
+  --accent-red-dark: #5a0f0f;
+  --text-primary: #f5e8d0;
+  --text-muted: #8a7a65;
+  --text-gold: #d4a843;
+  --border-gold: rgba(212,168,67,0.3);
+  --border-gold-bright: rgba(212,168,67,0.7);
+  --font-display: 'Cinzel Decorative', serif;
+  --font-serif: 'Cinzel', serif;
+  --font-body: 'EB Garamond', serif;
+  --font-arabic: 'Amiri', serif;
+  --shadow-gold: 0 0 40px rgba(212,168,67,0.2);
+  --shadow-red: 0 0 40px rgba(155,28,28,0.5);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+}
+
+[lang="ar"], .ar { font-family: var(--font-arabic); direction: rtl; }
+
+/* ======================================================
+   GRAIN OVERLAY
+====================================================== */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Vignette */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+}
+
+/* ======================================================
+   SCREENS SYSTEM
+====================================================== */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.6s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.screen.active {
+  opacity: 1; pointer-events: all;
+}
+
+/* ======================================================
+   DECORATIVE ELEMENTS
+====================================================== */
+.deco-line {
+  width: 100%; max-width: 320px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  margin: 16px auto;
+}
+.deco-diamond {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--accent-gold);
+  transform: rotate(45deg);
+  margin: 0 12px;
+  vertical-align: middle;
+}
+
+/* ======================================================
+   LANGUAGE SWITCH
+====================================================== */
+#lang-switch {
+  position: fixed; top: 16px; right: 16px; z-index: 1000;
+  display: flex; gap: 0;
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.lang-btn.active {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-weight: 700;
+}
+
+/* ======================================================
+   SCREEN 1 — ACCUEIL
+====================================================== */
+#screen-accueil {
+  background: radial-gradient(ellipse at 50% 30%, #2e200e 0%, #1c1610 70%);
+}
+
+.omerta-title-wrap {
+  text-align: center;
+  margin-bottom: 8px;
+  animation: fadeInDown 1.2s ease both;
+}
+.omerta-subtitle {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fadeInDown 1.2s ease 0.2s both;
+}
+.omerta-title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(42px, 12vw, 78px);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(201,168,76,0.3), 0 2px 4px rgba(0,0,0,0.8);
+  display: block;
+  letter-spacing: 2px;
+}
+.omerta-title-sub {
+  font-family: var(--font-display);
+  font-size: clamp(12px, 3vw, 18px);
+  letter-spacing: 8px;
+  color: var(--accent-gold-dim);
+  text-transform: uppercase;
+  margin-top: 6px;
+  display: block;
+}
+
+.skull-divider {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 22px;
+  filter: sepia(1) hue-rotate(10deg) brightness(0.7);
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+
+.code-section {
+  width: 100%; max-width: 320px;
+  animation: fadeInUp 1s ease 0.5s both;
+}
+.code-label {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.code-input-wrap {
+  position: relative;
+}
+.code-input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  color: var(--text-gold);
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 12px;
+  text-align: center;
+  padding: 16px;
+  outline: none;
+  border-radius: 2px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  caret-color: var(--accent-gold);
+}
+.code-input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-gold), inset 0 0 20px rgba(201,168,76,0.05);
+}
+.code-input::placeholder { color: var(--text-muted); letter-spacing: 8px; font-size: 20px; }
+.code-error {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--accent-red-bright);
+  text-align: center;
+  margin-top: 8px;
+  height: 18px;
+  font-style: italic;
+}
+
+.btn-primary {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 14px;
+  cursor: pointer;
+  margin-top: 16px;
+  border-radius: 2px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--accent-gold);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+.btn-primary:hover::before, .btn-primary:active::before { transform: translateX(0); }
+.btn-primary:hover, .btn-primary:active { color: var(--bg-primary); }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red-bright);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.btn-danger:hover { background: var(--accent-red); color: var(--text-primary); }
+
+/* ======================================================
+   SCREEN 2 — CONFIG
+====================================================== */
+#screen-config {
+  justify-content: flex-start;
+  padding-top: 70px;
+  background: var(--bg-primary);
+}
+
+.screen-header {
+  width: 100%; max-width: 480px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.scenario-name {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 4vw, 22px);
+  color: var(--accent-gold);
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+.screen-step {
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.config-form {
+  width: 100%; max-width: 480px;
+}
+.config-section-label {
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+
+.nb-joueurs-row {
+  display: flex; gap: 8px; justify-content: center;
+  flex-wrap: wrap;
+}
+.nb-btn {
+  width: 48px; height: 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.nb-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+.nb-btn.selected { background: var(--accent-gold); color: var(--bg-primary); border-color: var(--accent-gold); }
+
+.joueurs-list {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 12px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.joueur-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  padding: 10px 14px;
+  border-radius: 2px;
+  animation: fadeInUp 0.3s ease both;
+}
+.joueur-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--accent-gold-dim);
+  min-width: 18px;
+}
+.joueur-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-gold);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 4px 0;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.joueur-input:focus { border-bottom-color: var(--accent-gold); }
+.joueur-input::placeholder { color: var(--text-muted); font-style: italic; font-size: 13px; }
+.genre-toggle {
+  display: flex; gap: 4px;
+}
+.genre-btn {
+  width: 32px; height: 32px;
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.genre-btn.selected { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--text-primary); }
+
+/* ======================================================
+   SCREEN 3 — ROULETTE
+====================================================== */
+#screen-roulette {
+  background: radial-gradient(ellipse at 50% 40%, #2a1a10 0%, #1c1610 70%);
+  justify-content: flex-start;
+  align-items: center;
+  padding: 8px 10px;
+  gap: 0;
+  overflow: hidden;
+}
+.roulette-title-area { text-align:center; flex-shrink:0; margin-bottom:4px; }
+.roulette-main-title { font-family:var(--font-display); font-size:clamp(10px,2.5vw,14px); color:var(--accent-gold); letter-spacing:3px; }
+.roulette-instruction { font-family:var(--font-body); font-style:italic; color:var(--text-muted); font-size:11px; }
+
+/* Gun canvas — JS sets pixel size at runtime */
+#gun-canvas { display:block; flex-shrink:0; margin:0 auto 6px;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,0.95)) drop-shadow(0 0 22px rgba(155,28,28,0.45)); }
+
+/* Bullets row */
+#bullets-scene { flex-shrink:0; display:flex; align-items:flex-end; justify-content:center; width:100%; }
+#bullets-grid  { display:flex; flex-wrap:wrap; gap:5px 10px; justify-content:center; align-items:flex-end; max-width:340px; }
+
+.bullet-item { display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer;
+  transition:transform .2s ease; user-select:none; -webkit-tap-highlight-color:transparent; }
+.bullet-item:hover  { transform:translateY(-6px) scale(1.1); }
+.bullet-item.used   { visibility:hidden; pointer-events:none; }
+.bullet-item.firing { pointer-events:none; }
+.bullet-prenom { font-family:var(--font-serif); font-size:7px; letter-spacing:1px;
+  color:var(--accent-gold-dim); text-transform:uppercase; text-align:center;
+  max-width:44px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.flying-bullet { position:fixed; pointer-events:none; z-index:650; transform-origin:center center; }
+
+#crack-overlay { position:fixed; inset:0; width:100%!important; height:100%!important;
+  z-index:500; pointer-events:none; opacity:0; transition:opacity .07s; }
+
+.carte-reveal { display:none; flex-direction:column; align-items:center; gap:10px; flex-shrink:0; }
+.carte-reveal.visible { display:flex; }
+
+
+/* GLASS CARD */
+.glass-card-wrap {
+  width: clamp(140px, 40vw, 175px);
+  animation: glassAppear 0.45s cubic-bezier(0.2,0.8,0.3,1) both;
+}
+@keyframes glassAppear {
+  0%   { opacity:0; transform:scale(0.5) translateY(-30px); filter:brightness(4); }
+  35%  { opacity:1; filter:brightness(2); }
+  100% { opacity:1; transform:scale(1) translateY(0); filter:brightness(1); }
+}
+.glass-card {
+  position: relative;
+  width: clamp(140px, 40vw, 175px);
+  height: clamp(196px, 56vw, 245px);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212,168,67,0.45);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.07),
+    0 10px 40px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 0 35px rgba(155,28,28,0.2);
+  background: #1e1810;
+}
+/* the canvas overlay for cracks */
+#glass-cracks-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100% !important; height: 100% !important;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 8px;
+}
+.glass-glare {
+  position: absolute;
+  top: -20%; left: -10%;
+  width: 55%; height: 70%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 65%);
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.glass-card-img {
+  position: absolute; inset: 0;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px;
+  background: #1e1810;
+}
+.glass-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: sepia(0.35) contrast(1.1);
+}
+.glass-card-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(8,6,2,0.96) 0%, rgba(8,6,2,0.7) 55%, transparent 100%);
+  padding: 18px 10px 12px;
+  text-align: center;
+}
+.carte-nom {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--accent-gold-light);
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px rgba(212,168,67,0.6);
+  margin-bottom: 3px;
+}
+.carte-description {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(245,232,208,0.65);
+  line-height: 1.5;
+}
+
+/* ======================================================
+   SCREEN 4 — JEU PRINCIPAL
+====================================================== */
+#screen-jeu {
+  justify-content: flex-start;
+  padding: 10px;
+  padding-top: 60px;
+  background: var(--bg-primary);
+}
+
+.jeu-header {
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 4px;
+  margin-bottom: 12px;
+}
+.jeu-titre {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+}
+.jeu-round {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  border: 1px solid var(--border-gold);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.cartes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+.mini-carte {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.mini-carte:hover { border-color: var(--accent-gold); box-shadow: var(--shadow-gold); transform: translateY(-2px); }
+.mini-carte.eliminated {
+  opacity: 0.3; filter: grayscale(1);
+  border-color: var(--text-muted);
+  pointer-events: none;
+}
+.mini-carte.eliminated::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent, transparent 8px,
+    rgba(139,26,26,0.3) 8px, rgba(139,26,26,0.3) 10px
+  );
+}
+.mini-carte-img {
+  width: 56px; height: 72px;
+  margin: 0 auto 6px;
+  border: 1px solid var(--border-gold);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  background: var(--bg-card2);
+}
+.mini-carte-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.3); }
+.mini-carte-nom {
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mini-carte-prenom {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--text-gold);
+  margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* HINTS ZONE */
+.hints-zone {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.hints-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.hints-title {
+  font-family: var(--font-serif);
+  font-size: 9px; letter-spacing: 3px;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+.hints-counter {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.hints-list {
+  max-height: 130px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.hint-item {
+  background: var(--bg-card2);
+  border-left: 2px solid var(--accent-gold-dim);
+  padding: 8px 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.5;
+  animation: fadeInLeft 0.4s ease both;
+  border-radius: 0 2px 2px 0;
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.hint-btn-row {
+  display: flex; gap: 8px; margin-top: 10px;
+}
+.hint-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.hint-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+.hint-timer {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--accent-gold-dim);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.jeu-actions {
+  display: flex; gap: 8px; width: 100%;
+}
+
+/* ======================================================
+   SCREEN 5 — ÉLIMINATION
+====================================================== */
+#screen-elimination {
+  background: radial-gradient(ellipse at 50% 50%, #2a1010 0%, #1c1610 70%);
+  justify-content: flex-start;
+  padding-top: 60px;
+}
+
+.elim-title {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 5vw, 24px);
+  color: var(--accent-red-bright);
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 6px;
+  text-shadow: var(--shadow-red);
+}
+.elim-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.suspects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 20px;
+}
+.suspect-carte {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.suspect-carte:hover {
+  border-color: var(--accent-red);
+  box-shadow: var(--shadow-red);
+  transform: translateY(-3px);
+}
+.suspect-carte-img {
+  width: 70px; height: 90px;
+  margin: 0 auto 8px;
+  border: 1px solid var(--border-gold);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  background: var(--bg-card2);
+}
+.suspect-carte-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.3); }
+.suspect-nom {
+  font-family: var(--font-serif);
+  font-size: 9px; letter-spacing: 1px;
+  color: var(--text-primary);
+}
+.suspect-prenom {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-gold);
+  margin-top: 2px;
+}
+
+/* FLIP CARD */
+.flip-overlay {
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(0,0,0,0.95);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.flip-overlay.active { opacity: 1; pointer-events: all; }
+
+.flip-card {
+  width: 200px; height: 280px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.flip-card-inner.flipped { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 6px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 16px;
+  border: 2px solid var(--accent-gold);
+}
+.flip-front {
+  background: var(--bg-card2);
+  box-shadow: var(--shadow-gold);
+}
+.flip-back {
+  background: var(--bg-card2);
+  transform: rotateY(180deg);
+}
+.flip-back.innocent { border-color: var(--accent-gold); box-shadow: var(--shadow-gold); }
+.flip-back.mafioso { border-color: var(--accent-red); box-shadow: var(--shadow-red); }
+
+.flip-front-img {
+  width: 120px; height: 160px;
+  border: 1px solid var(--border-gold);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px;
+  background: var(--bg-primary);
+  margin-bottom: 10px;
+}
+.flip-front-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.4); }
+.flip-front-nom { font-family: var(--font-display); font-size: 13px; color: var(--text-gold); }
+
+.flip-result-icon { font-size: 48px; margin-bottom: 12px; }
+.flip-result-text {
+  font-family: var(--font-display);
+  font-size: 16px; letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.flip-result-text.innocent { color: var(--accent-gold); }
+.flip-result-text.mafioso { color: var(--accent-red-bright); text-shadow: var(--shadow-red); }
+.flip-result-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.flip-tap-hint {
+  font-family: var(--font-serif);
+  font-size: 9px; letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 20px;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* ======================================================
+   SCREEN 6 — RÉVÉLATION
+====================================================== */
+#screen-revelation {
+  justify-content: flex-start;
+  padding-top: 60px;
+  background: radial-gradient(ellipse at 50% 20%, #1a0f00 0%, var(--bg-primary) 60%);
+}
+
+.revelation-content {
+  width: 100%; max-width: 480px;
+  text-align: center;
+}
+.revelation-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 6vw, 32px);
+  color: var(--accent-gold);
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+  text-shadow: var(--shadow-gold);
+  animation: fadeInDown 0.8s ease both;
+}
+.mafioso-portrait {
+  width: 140px; height: 190px;
+  border: 2px solid var(--accent-red);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 16px auto;
+  box-shadow: var(--shadow-red);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  background: var(--bg-card2);
+  animation: fadeIn 1s ease 0.3s both;
+}
+.mafioso-portrait img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.3) contrast(1.2); }
+.mafioso-name-reveal {
+  font-family: var(--font-display);
+  font-size: 20px; letter-spacing: 3px;
+  color: var(--accent-red-bright);
+  margin-bottom: 4px;
+  animation: fadeIn 1s ease 0.5s both;
+}
+.mafioso-label {
+  font-family: var(--font-serif);
+  font-size: 9px; letter-spacing: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease 0.6s both;
+}
+.verite-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 16px;
+  margin: 16px 0;
+  text-align: left;
+  animation: fadeInUp 0.8s ease 0.7s both;
+}
+.verite-label {
+  font-family: var(--font-serif);
+  font-size: 9px; letter-spacing: 3px;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.verite-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+.recap-rounds {
+  font-family: var(--font-serif);
+  font-size: 10px; letter-spacing: 2px;
+  color: var(--text-muted);
+  margin: 12px 0;
+  animation: fadeIn 1s ease 1s both;
+}
+.revelation-actions {
+  display: flex; gap: 10px; justify-content: center;
+  flex-wrap: wrap; margin-top: 20px;
+  animation: fadeIn 1s ease 1.2s both;
+}
+
+/* ======================================================
+   MODAL — Carte agrandie
+====================================================== */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 700;
+  background: rgba(0,0,0,0.9);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--accent-gold);
+  border-radius: 6px;
+  padding: 20px;
+  max-width: 300px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-gold);
+  animation: scaleIn 0.3s ease both;
+}
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-img {
+  width: 100px; height: 140px;
+  border: 1px solid var(--border-gold);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+  background: var(--bg-card);
+}
+.modal-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.3); }
+.modal-nom { font-family: var(--font-display); font-size: 15px; color: var(--accent-gold); letter-spacing: 2px; margin-bottom: 6px; }
+.modal-desc { font-family: var(--font-body); font-size: 13px; font-style: italic; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+.modal-close { font-size: 10px; letter-spacing: 3px; }
+
+/* ======================================================
+   ANIMATIONS GLOBALES
+====================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--accent-gold-dim); border-radius: 2px; }
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+@media (max-width: 380px) {
+  .cartes-grid { grid-template-columns: repeat(3, 1fr); }
+  .suspects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- BLOOD LAYER -->
+<canvas id="blood-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas>
+
+<!-- BULLETS CONTAINER (dynamically populated) -->
+<div id="bullets-container" style="position:fixed;inset:0;pointer-events:none;z-index:600;"></div>
+
+<!-- LANG SWITCH -->
+<div id="lang-switch">
+  <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" onclick="setLang('ar')">ع</button>
+</div>
+
+<!-- CRACK OVERLAY -->
+<canvas id="crack-overlay" style="position:fixed;inset:0;width:100%;height:100%;z-index:500;pointer-events:none;opacity:0;transition:opacity 0.06s"></canvas>
+
+<!-- FLIP OVERLAY -->
+<div id="flip-overlay" class="flip-overlay">
+  <div class="flip-card" id="flip-card" onclick="handleFlipClick()">
+    <div class="flip-card-inner" id="flip-card-inner">
+      <div class="flip-front" id="flip-front">
+        <div class="flip-front-img" id="flip-front-img">🎭</div>
+        <div class="flip-front-nom" id="flip-front-nom"></div>
+      </div>
+      <div class="flip-back" id="flip-back">
+        <div class="flip-result-icon" id="flip-result-icon"></div>
+        <div class="flip-result-text" id="flip-result-text"></div>
+        <div class="flip-result-sub" id="flip-result-sub"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flip-tap-hint" id="flip-tap-hint">— TOUCHER POUR RÉVÉLER —</div>
+  <button class="btn-secondary" id="flip-continue-btn" style="margin-top:20px;display:none" onclick="afterFlip()"></button>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-img" id="modal-img">🎭</div>
+    <div class="modal-nom" id="modal-nom"></div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <button class="btn-secondary modal-close" onclick="closeModal()">FERMER</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 1 — ACCUEIL
+============================================================ -->
+<div id="screen-accueil" class="screen active">
+  <div class="omerta-title-wrap">
+    <span class="omerta-subtitle" id="txt-subtitle">LE JEU D'ENQUÊTE</span>
+    <span class="omerta-title-ar" id="txt-main-title">هو ولا لا</span>
+    <span class="omerta-title-sub">OMERTA</span>
+  </div>
+  <div class="skull-divider">💀</div>
+  <div class="deco-line"></div>
+  <div class="code-section">
+    <div class="code-label" id="txt-code-label">CODE DU SCÉNARIO</div>
+    <div class="code-input-wrap">
+      <input
+        class="code-input"
+        id="code-input"
+        type="tel"
+        inputmode="numeric"
+        maxlength="5"
+        placeholder="• • • • •"
+        autocomplete="off"
+      />
+    </div>
+    <div class="code-error" id="code-error"></div>
+    <button class="btn-primary" id="btn-enter-code" onclick="validateCode()">
+      <span id="txt-btn-enter">ENTRER</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2 — CONFIG
+============================================================ -->
+<div id="screen-config" class="screen">
+  <div class="screen-header">
+    <div class="scenario-name" id="config-scenario-name"></div>
+    <div class="screen-step" id="txt-step-config">CONFIGURATION DE LA PARTIE</div>
+    <div class="deco-line"></div>
+  </div>
+  <div class="config-form">
+    <div class="config-section-label" id="txt-nb-label">NOMBRE DE JOUEURS</div>
+    <div class="nb-joueurs-row" id="nb-joueurs-row">
+      <button class="nb-btn" onclick="setNbJoueurs(4)">4</button>
+      <button class="nb-btn" onclick="setNbJoueurs(5)">5</button>
+      <button class="nb-btn" onclick="setNbJoueurs(6)">6</button>
+      <button class="nb-btn" onclick="setNbJoueurs(7)">7</button>
+      <button class="nb-btn" onclick="setNbJoueurs(8)">8</button>
+    </div>
+    <div class="config-section-label" id="txt-joueurs-label" style="margin-top:18px">JOUEURS</div>
+    <div class="joueurs-list" id="joueurs-list"></div>
+    <div style="margin-top:16px; display:flex; gap:8px;">
+      <button class="btn-secondary" onclick="goTo('screen-accueil')" id="txt-btn-back-config">← RETOUR</button>
+      <button class="btn-primary" id="btn-start" onclick="startDistribution()" style="flex:1">
+        <span id="txt-btn-start">DISTRIBUER LES CARTES</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3 — ROULETTE
+============================================================ -->
+<div id="screen-roulette" class="screen">
+  <div class="roulette-title-area">
+    <div class="roulette-main-title" id="txt-roulette-title">DISTRIBUTION DES RÔLES</div>
+    <div class="roulette-instruction" id="roulette-instruction">Choisissez votre balle</div>
+  </div>
+
+  <!-- REVOLVER VU DE FACE — always visible -->
+  <canvas id="gun-canvas" width="420" height="520"></canvas>
+
+  <!-- BULLETS SCENE — player bullets below the gun -->
+  <div id="bullets-scene">
+    <div id="bullets-grid"></div>
+  </div>
+
+  <!-- GLASS CARD REVEAL -->
+  <div class="carte-reveal" id="carte-reveal">
+    <div class="glass-card-wrap" id="glass-card-wrap">
+      <div class="glass-card">
+        <canvas class="glass-cracks-canvas" id="glass-cracks-canvas" width="200" height="280"></canvas>
+        <div class="glass-glare"></div>
+        <div class="glass-card-img" id="carte-img-wrap">🎭</div>
+        <div class="glass-card-info">
+          <div class="carte-nom" id="carte-nom"></div>
+          <div class="carte-description" id="carte-desc"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-next-player" onclick="nextPlayer()" style="max-width:280px;margin-top:16px">
+      <span id="txt-btn-next">JOUEUR SUIVANT →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4 — JEU PRINCIPAL
+============================================================ -->
+<div id="screen-jeu" class="screen">
+  <div class="jeu-header">
+    <div class="jeu-titre" id="jeu-titre-text"></div>
+    <div class="jeu-round" id="jeu-round-text">ROUND 1</div>
+  </div>
+  <div class="cartes-grid" id="cartes-grid"></div>
+  <div class="hints-zone">
+    <div class="hints-header">
+      <div class="hints-title" id="txt-hints-title">🔍 INDICES</div>
+      <div class="hints-counter" id="hints-counter">0 / 0</div>
+    </div>
+    <div class="hints-list" id="hints-list">
+      <div style="font-family:var(--font-body);font-style:italic;font-size:12px;color:var(--text-muted);text-align:center;padding:8px" id="txt-no-hints">
+        Aucun indice révélé pour l'instant...
+      </div>
+    </div>
+    <div class="hint-btn-row">
+      <button class="hint-btn" id="btn-next-hint" onclick="revealNextHint()">
+        <span id="txt-btn-hint">+ INDICE SUIVANT</span>
+      </button>
+    </div>
+    <div class="hint-timer" id="hint-timer"></div>
+  </div>
+  <div class="jeu-actions">
+    <button class="btn-danger" onclick="goToElimination()">
+      <span id="txt-btn-designe">⚖ DÉSIGNER UN SUSPECT</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5 — ÉLIMINATION
+============================================================ -->
+<div id="screen-elimination" class="screen">
+  <div class="elim-title" id="txt-elim-title">QUI EST LE MAFIOSO ?</div>
+  <div class="elim-subtitle" id="txt-elim-sub">Le suspect désigné doit cliquer sur sa propre carte</div>
+  <div class="suspects-grid" id="suspects-grid"></div>
+  <button class="btn-secondary" onclick="goTo('screen-jeu')">
+    <span id="txt-btn-back-elim">← RETOUR AU JEU</span>
+  </button>
+</div>
+
+<!-- ============================================================
+     SCREEN 6 — RÉVÉLATION
+============================================================ -->
+<div id="screen-revelation" class="screen">
+  <div class="revelation-content" id="revelation-content">
+    <div class="revelation-title" id="txt-revelation-title">LA VÉRITÉ</div>
+    <div class="deco-line"></div>
+    <div class="mafioso-portrait" id="mafioso-portrait">🎭</div>
+    <div class="mafioso-name-reveal" id="mafioso-name-reveal"></div>
+    <div class="mafioso-label" id="txt-mafioso-label">LE MAFIOSO</div>
+    <div class="verite-box">
+      <div class="verite-label" id="txt-verite-label">LA VRAIE HISTOIRE</div>
+      <div class="verite-text" id="verite-text"></div>
+    </div>
+    <div class="recap-rounds" id="recap-rounds"></div>
+    <div class="revelation-actions">
+      <button class="btn-primary" onclick="resetGame()">
+        <span id="txt-btn-rejouer">↺ NOUVELLE PARTIE</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DEV PANEL -->
+<div id="dev-panel" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9000;background:#0a0a0aee;border-top:1px solid #c9a84c;font-family:monospace;font-size:11px;color:#c9a84c;padding:8px 12px;max-height:240px;overflow-y:auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span style="letter-spacing:2px;font-weight:bold">⚙ DEV PANEL — OMERTA</span>
+    <button onclick="document.getElementById('dev-panel').style.display='none'" style="background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-size:10px;padding:2px 8px;cursor:pointer">✕</button>
+  </div>
+  <div id="dev-state" style="color:#888;margin-bottom:8px;line-height:1.9;font-size:10px"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+    <button onclick="devRevealMafioso()" style="background:#1a1005;border:1px solid #7a6230;color:#c9a84c;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">👁 Voir mafioso</button>
+    <button onclick="devForceSwitch()" style="background:#1a1005;border:1px solid #7a6230;color:#c9a84c;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">🔀 Switch version</button>
+    <button onclick="devAddRound()" style="background:#1a1005;border:1px solid #7a6230;color:#c9a84c;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">+1 Round</button>
+    <button onclick="devRevealHint()" style="background:#1a1005;border:1px solid #7a6230;color:#c9a84c;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">💡 Hint immédiat</button>
+    <button onclick="devSkipToElim()" style="background:#1a1005;border:1px solid #7a6230;color:#c9a84c;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">⚖ → Élimination</button>
+    <button onclick="devForceEnd()" style="background:#1a1005;border:1px solid #8b1a1a;color:#cc2222;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">🎭 → Révélation</button>
+    <button onclick="devSetMinRounds1()" style="background:#1a1005;border:1px solid #8b1a1a;color:#cc2222;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">⚡ minRounds=1</button>
+    <button onclick="devLogState()" style="background:#1a1005;border:1px solid #7a6230;color:#c9a84c;font-family:monospace;font-size:10px;padding:4px 8px;cursor:pointer;border-radius:2px">📋 Log console</button>
+  </div>
+  <div id="dev-msg" style="color:#cc4444;font-style:italic;font-size:10px"></div>
+</div>
+<button id="dev-toggle" onclick="toggleDevPanel()" style="position:fixed;bottom:12px;left:12px;z-index:9001;background:#0a0a0a;border:1px solid #3a3020;color:#3a3020;font-family:monospace;font-size:9px;letter-spacing:2px;padding:5px 10px;cursor:pointer;border-radius:2px;opacity:0.4;transition:opacity 0.2s" onmouseover="this.style.opacity=1;this.style.color='#c9a84c';this.style.borderColor='#c9a84c'" onmouseout="this.style.opacity=0.4;this.style.color='#3a3020';this.style.borderColor='#3a3020'">DEV</button>
+
+<script type="module">
+import '/data/scenarios.js';
+
+/* ======================================================
+   STATE
+====================================================== */
+const state = {
+  langue: 'fr',
+  scenario: null,
+  versionActive: 0,
+  joueurs: [],
+  nbJoueurs: 4,
+  personnagesAssignes: [],
+  round: 1,
+  hintsReveles: [],
+  joueursElimines: [],          // éliminés car vrais innocents
+  joueursInnocentesSilencieux: [], // anciens mafiosos masqués lors d'un switch
+  minRounds: 3,
+  currentDistribIndex: 0,
+  timerHint: null,
+  timerInterval: null,
+  hintTimeLeft: 600,
+  flipTarget: null,
+  flipPhase: 'initial'
+};
+
+/* ======================================================
+   TEXTES BILINGUES
+====================================================== */
+const T = {
+  fr: {
+    subtitle: 'LE JEU D\'ENQUÊTE',
+    codeLabel: 'CODE DU SCÉNARIO',
+    btnEnter: 'ENTRER',
+    codeError: 'Code invalide. Vérifiez et réessayez.',
+    stepConfig: 'CONFIGURATION DE LA PARTIE',
+    nbLabel: 'NOMBRE DE JOUEURS',
+    joueursLabel: 'JOUEURS',
+    btnBackConfig: '← RETOUR',
+    btnStart: 'DISTRIBUER LES CARTES',
+    joueurPlaceholder: 'Prénom...',
+    rouletteInstruction: 'Clique sur la gâchette pour découvrir ton personnage',
+    triggerHint: '— APPUYER SUR LA GÂCHETTE —',
+    btnNext: 'JOUEUR SUIVANT →',
+    btnLastNext: 'COMMENCER L\'ENQUÊTE →',
+    hintsTitle: '🔍 INDICES',
+    noHints: 'Aucun indice révélé pour l\'instant...',
+    btnHint: '+ INDICE SUIVANT',
+    hintTimerLabel: 'Prochain indice dans',
+    btnDesigne: '⚖ DÉSIGNER UN SUSPECT',
+    elimTitle: 'QUI EST LE MAFIOSO ?',
+    elimSub: 'Le suspect désigné doit cliquer sur sa propre carte',
+    btnBackElim: '← RETOUR AU JEU',
+    flipTapHint: '— TOUCHER POUR RÉVÉLER —',
+    flipInnocentTitle: 'INNOCENT',
+    flipInnocentSub: 'Ce joueur est innocent. L\'enquête continue...',
+    flipMafiosoTitle: 'MAFIOSO !',
+    flipMafiosoSub: 'Le coupable est démasqué. La vérité éclate.',
+    flipTooEarlyTitle: 'INNOCENT',
+    flipTooEarlySub: 'Ce joueur est innocent. L\'enquête continue...',
+    btnContinue: 'CONTINUER →',
+    revelationTitle: 'LA VÉRITÉ',
+    mafiosoLabel: 'LE MAFIOSO',
+    veriteLabel: 'LA VRAIE HISTOIRE',
+    btnRejouer: '↺ NOUVELLE PARTIE',
+    round: 'ROUND',
+    roundLabel: 'rounds joués',
+    eliminatedLabel: 'éliminés',
+    codeRequired: 'Entrez un code à 5 chiffres.',
+  },
+  ar: {
+    subtitle: 'لعبة التحقيق',
+    codeLabel: 'كود اللعبة',
+    btnEnter: 'ادخل',
+    codeError: 'الكود غلط. حاول مرة أخرى.',
+    stepConfig: 'إعداد اللعبة',
+    nbLabel: 'عدد اللاعبين',
+    joueursLabel: 'اللاعبون',
+    btnBackConfig: 'ارجع ←',
+    btnStart: 'وزّع الأوراق',
+    joueurPlaceholder: 'الاسم...',
+    rouletteInstruction: 'انقر على الزناد باش تعرف شخصيتك',
+    triggerHint: '— اضغط على الزناد —',
+    btnNext: 'اللاعب الجاي →',
+    btnLastNext: 'ابدأ التحقيق →',
+    hintsTitle: '🔍 الأدلة',
+    noHints: 'ما كشفناش أدلة بعد...',
+    btnHint: '+ الدليل الجاي',
+    hintTimerLabel: 'الدليل الجاي في',
+    btnDesigne: '⚖ اختار المشتبه به',
+    elimTitle: 'شكون المافيوزو؟',
+    elimSub: 'اللاعب المتّهم يضغط على بطاقته',
+    btnBackElim: 'ارجع للعبة ←',
+    flipTapHint: '— انقر باش تكشف —',
+    flipInnocentTitle: 'بريء',
+    flipInnocentSub: 'هذا اللاعب بريء. التحقيق يكمل...',
+    flipMafiosoTitle: '!المافيوزو',
+    flipMafiosoSub: 'المجرم اتكشف. الحقيقة ظهرت.',
+    flipTooEarlyTitle: 'بريء',
+    flipTooEarlySub: 'هذا اللاعب بريء. التحقيق يكمل...',
+    btnContinue: 'كمّل →',
+    revelationTitle: 'الحقيقة',
+    mafiosoLabel: 'المافيوزو',
+    veriteLabel: 'الحكاية الحقيقية',
+    btnRejouer: 'لعبة جديدة ↺',
+    round: 'جولة',
+    roundLabel: 'جولات',
+    eliminatedLabel: 'تم تصفيتهم',
+    codeRequired: 'ادخل كود من 5 أرقام.',
+  }
+};
+
+function t(key) { return T[state.langue][key] || key; }
+function txt(id, key) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = t(key);
+}
+
+/* ======================================================
+   LANGUE
+====================================================== */
+window.setLang = function(lang) {
+  state.langue = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === (lang === 'fr' ? 'FR' : 'ع')));
+  updateAllTexts();
+};
+
+function updateAllTexts() {
+  const L = state.langue;
+  txt('txt-subtitle', 'subtitle');
+  txt('txt-code-label', 'codeLabel');
+  txt('txt-btn-enter', 'btnEnter');
+  txt('txt-step-config', 'stepConfig');
+  txt('txt-nb-label', 'nbLabel');
+  txt('txt-joueurs-label', 'joueursLabel');
+  txt('txt-btn-back-config', 'btnBackConfig');
+  txt('txt-btn-start', 'btnStart');
+  txt('txt-trigger-hint', 'triggerHint');
+  txt('txt-hints-title', 'hintsTitle');
+  txt('txt-no-hints', 'noHints');
+  txt('txt-btn-hint', 'btnHint');
+  txt('txt-btn-designe', 'btnDesigne');
+  txt('txt-elim-title', 'elimTitle');
+  txt('txt-elim-sub', 'elimSub');
+  txt('txt-btn-back-elim', 'btnBackElim');
+  txt('txt-flip-tap-hint', 'flipTapHint');
+  txt('txt-revelation-title', 'revelationTitle');
+  txt('txt-mafioso-label', 'mafiosoLabel');
+  txt('txt-verite-label', 'veriteLabel');
+  txt('txt-btn-rejouer', 'btnRejouer');
+
+  if (state.scenario) {
+    const v = state.scenario.versions[state.versionActive];
+    const el = document.getElementById('config-scenario-name');
+    if (el) el.textContent = v.titre[L];
+    const jt = document.getElementById('jeu-titre-text');
+    if (jt) jt.textContent = v.titre[L];
+  }
+
+  // Update roulette instruction
+  const ri = document.getElementById('roulette-instruction');
+  if (ri) ri.textContent = t('rouletteInstruction');
+
+  // Update hint timer label
+  updateHintTimer();
+
+  // Re-render hints
+  renderHints();
+
+  // Update joueur placeholders
+  document.querySelectorAll('.joueur-input').forEach(inp => {
+    inp.placeholder = t('joueurPlaceholder');
+  });
+}
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+window.goTo = function(screenId) {
+  if (screenId !== 'screen-roulette' && gunAnimFrame) {
+    cancelAnimationFrame(gunAnimFrame); gunAnimFrame = null;
+  }
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  if (screenId === 'screen-roulette') {
+    if (gunAnimFrame) { cancelAnimationFrame(gunAnimFrame); gunAnimFrame = null; }
+    // Size canvas to fit available space: gun takes ~55% of screen height, maintains 420/520 ratio
+    const gc = document.getElementById('gun-canvas');
+    const maxH = Math.floor(window.innerHeight * 0.52);
+    const maxW = Math.floor(window.innerWidth * 0.88);
+    const ratio = 420 / 520;
+    let cH = Math.min(maxH, Math.floor(maxW / ratio));
+    let cW = Math.floor(cH * ratio);
+    gc.style.width  = cW + 'px';
+    gc.style.height = cH + 'px';
+    gc.width  = 420;
+    gc.height = 520;
+    chamberLoaded = new Array(6).fill(false);
+    animateGun();
+  }
+};
+
+/* ======================================================
+   SCREEN 1 — VALIDATION CODE
+====================================================== */
+window.validateCode = async function() {
+  const code = document.getElementById('code-input').value.trim();
+  const errEl = document.getElementById('code-error');
+  errEl.textContent = '';
+  if (code.length !== 5) { errEl.textContent = t('codeRequired'); return; }
+  if (!window.ScenariosDB || !window.ScenariosDB.isValid(code)) {
+    errEl.textContent = t('codeError');
+    document.getElementById('code-input').style.borderColor = 'var(--accent-red)';
+    setTimeout(() => document.getElementById('code-input').style.borderColor = '', 1500);
+    return;
+  }
+  const scenario = await window.ScenariosDB.load(code);
+  if (!scenario) { errEl.textContent = t('codeError'); return; }
+  state.scenario = scenario;
+  state.versionActive = 0;
+  const v = scenario.versions[0];
+  document.getElementById('config-scenario-name').textContent = v.titre[state.langue];
+  goTo('screen-config');
+  setNbJoueurs(4);
+};
+
+// Enter key on code input
+document.getElementById('code-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') validateCode();
+});
+
+/* ======================================================
+   SCREEN 2 — CONFIG
+====================================================== */
+window.setNbJoueurs = function(n) {
+  state.nbJoueurs = n;
+  document.querySelectorAll('.nb-btn').forEach(b => {
+    b.classList.toggle('selected', parseInt(b.textContent) === n);
+  });
+  state.minRounds = n <= 5 ? 3 : 4;
+  renderJoueursInputs(n);
+};
+
+function renderJoueursInputs(n) {
+  const list = document.getElementById('joueurs-list');
+  list.innerHTML = '';
+  for (let i = 1; i <= n; i++) {
+    const row = document.createElement('div');
+    row.className = 'joueur-row';
+    row.style.animationDelay = `${(i-1)*0.05}s`;
+    row.innerHTML = `
+      <span class="joueur-num">${i}</span>
+      <input class="joueur-input" id="joueur-input-${i}" type="text" placeholder="${t('joueurPlaceholder')}" maxlength="16"/>
+      <div class="genre-toggle">
+        <button class="genre-btn selected" id="genre-m-${i}" onclick="setGenre(${i},'M')">♂</button>
+        <button class="genre-btn" id="genre-f-${i}" onclick="setGenre(${i},'F')">♀</button>
+      </div>
+    `;
+    list.appendChild(row);
+  }
+}
+
+window.setGenre = function(i, genre) {
+  document.getElementById(`genre-m-${i}`).classList.toggle('selected', genre === 'M');
+  document.getElementById(`genre-f-${i}`).classList.toggle('selected', genre === 'F');
+};
+
+window.startDistribution = function() {
+  // Collect joueurs
+  const joueurs = [];
+  for (let i = 1; i <= state.nbJoueurs; i++) {
+    const prenom = document.getElementById(`joueur-input-${i}`).value.trim() || `Joueur ${i}`;
+    const genre = document.getElementById(`genre-m-${i}`).classList.contains('selected') ? 'M' : 'F';
+    joueurs.push({ prenom, genre, index: i-1 });
+  }
+  state.joueurs = joueurs;
+
+  // ============================================================
+  // DISTRIBUTION GARANTIE DES MAFIOSOS
+  // 4-5 joueurs → 2 mafiosos garantis (v1 + v2)
+  // 6-8 joueurs → 3 mafiosos garantis (v1 + v2 + v3)
+  // ============================================================
+  const n = joueurs.length;
+  const nbMafiosGarantis = n <= 5 ? 2 : 3;
+
+  // Récupérer les IDs mafioso des 3 versions
+  const mafiosoIds = state.scenario.versions.map(v => v.mafioso); // [id_v1, id_v2, id_v3]
+
+  // Personnages mafioso (dans l'ordre v1, v2, v3)
+  const persosMafioso = mafiosoIds.map(id =>
+    state.scenario.personnages.find(p => p.id === id)
+  );
+
+  // Personnages innocents (non mafioso dans aucune version)
+  const persosInnocents = state.scenario.personnages.filter(
+    p => !mafiosoIds.includes(p.id)
+  );
+
+  // Shuffle innocents
+  for (let i = persosInnocents.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [persosInnocents[i], persosInnocents[j]] = [persosInnocents[j], persosInnocents[i]];
+  }
+
+  // Construire le pool de personnages pour cette partie :
+  // D'abord les mafiosos garantis, puis les innocents pour compléter
+  const persosMafiosoGarantis = persosMafioso.slice(0, nbMafiosGarantis);
+  const persosPool = [...persosMafiosoGarantis, ...persosInnocents].slice(0, n);
+
+  // Shuffle le pool complet pour que les mafiosos ne soient pas toujours en premier
+  for (let i = persosPool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [persosPool[i], persosPool[j]] = [persosPool[j], persosPool[i]];
+  }
+
+  // Assigner chaque joueur à un personnage
+  state.personnagesAssignes = joueurs.map((j, i) => ({
+    ...j,
+    perso: persosPool[i]
+  }));
+
+  state.currentDistribIndex = 0;
+  state.round = 1;
+  state.hintsReveles = [];
+  state.joueursElimines = [];
+  state.joueursInnocentesSilencieux = [];
+  state.versionActive = 0;
+
+  goTo('screen-roulette');
+  buildBulletsGrid();
+  showRouletteForPlayer();
+};
+
+/* ======================================================
+   SCREEN 3 — ROULETTE — BULLETS SYSTEM
+====================================================== */
+
+// Build SVG bullet (vertical, tip up) - uid for unique gradient IDs
+let _bulletUID = 0;
+
+// ─── 3D BULLET SVG ─────────────────────────────────────────────────────────
+function makeBulletSVG(size) {
+  const s = size || 28;
+  const h = Math.round(s * 2.2);
+  const uid = ++_bulletUID;
+  return `<svg width="${s}" height="${h}" viewBox="0 0 28 62" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.7)) drop-shadow(${s*0.06}px ${s*0.06}px ${s*0.1}px rgba(0,0,0,0.5))">
+  <defs>
+    <linearGradient id="tip${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a5a28"/>
+      <stop offset="25%" stop-color="#d4a843"/>
+      <stop offset="55%" stop-color="#f0d070"/>
+      <stop offset="80%" stop-color="#c09030"/>
+      <stop offset="100%" stop-color="#6a4a18"/>
+    </linearGradient>
+    <linearGradient id="case${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5a4010"/>
+      <stop offset="20%" stop-color="#d0a030"/>
+      <stop offset="50%" stop-color="#f0d060"/>
+      <stop offset="78%" stop-color="#c09020"/>
+      <stop offset="100%" stop-color="#5a4010"/>
+    </linearGradient>
+    <linearGradient id="rim${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3a2808"/>
+      <stop offset="30%" stop-color="#c09028"/>
+      <stop offset="55%" stop-color="#f0e070"/>
+      <stop offset="80%" stop-color="#b08020"/>
+      <stop offset="100%" stop-color="#3a2808"/>
+    </linearGradient>
+    <radialGradient id="primer${uid}" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#e0c050"/>
+      <stop offset="60%" stop-color="#8a6018"/>
+      <stop offset="100%" stop-color="#2a1808"/>
+    </radialGradient>
+  </defs>
+  <!-- Bullet tip (ogive) -->
+  <path d="M14 2 C9 2 5 8 5 18 L23 18 C23 8 19 2 14 2Z" fill="url(#tip${uid})"/>
+  <!-- Edge highlight on tip -->
+  <path d="M14 3 C11 4 8 9 7 17 L10 17 C11 10 12 5 14 3Z" fill="rgba(255,255,200,0.22)"/>
+  <!-- Case body -->
+  <rect x="5" y="18" width="18" height="30" rx="1" fill="url(#case${uid})"/>
+  <!-- Case body left shadow -->
+  <rect x="5" y="18" width="3.5" height="30" rx="1" fill="rgba(0,0,0,0.28)"/>
+  <!-- Case body right shadow -->
+  <rect x="19.5" y="18" width="3.5" height="30" rx="1" fill="rgba(0,0,0,0.18)"/>
+  <!-- Case body highlight -->
+  <rect x="9" y="19" width="3" height="28" rx="1" fill="rgba(255,240,150,0.18)"/>
+  <!-- Neck crimp line -->
+  <rect x="5" y="16" width="18" height="3" rx="0.5" fill="rgba(0,0,0,0.35)"/>
+  <rect x="5" y="17" width="18" height="1" fill="rgba(255,200,80,0.3)"/>
+  <!-- Rim -->
+  <rect x="3" y="46" width="22" height="5" rx="1" fill="url(#rim${uid})"/>
+  <!-- Primer -->
+  <circle cx="14" cy="57" r="6.5" fill="url(#primer${uid})"/>
+  <circle cx="14" cy="57" r="6.5" fill="none" stroke="rgba(212,168,67,0.5)" stroke-width="0.8"/>
+  <!-- Firing pin dimple -->
+  <circle cx="14" cy="57" r="2" fill="rgba(0,0,0,0.55)"/>
+  <!-- Primer glint -->
+  <circle cx="11.5" cy="54.5" r="1.5" fill="rgba(255,230,120,0.3)"/>
+</svg>`;
+}
+
+// ─── BUILD BULLETS GRID ────────────────────────────────────────────────────
+function buildBulletsGrid() {
+  const grid = document.getElementById('bullets-grid');
+  grid.innerHTML = '';
+  state.personnagesAssignes.forEach((assigned, i) => {
+    const item = document.createElement('div');
+    item.className = 'bullet-item';
+    item.id = `bullet-item-${i}`;
+    item.innerHTML = makeBulletSVG(24) + `<div class="bullet-prenom">${assigned.prenom}</div>`;
+    item.addEventListener('click', () => onBulletClick(i, item));
+    grid.appendChild(item);
+  });
+}
+
+let bulletAnimating = false;
+
+// ─── BULLET CLICK → ANIMATE INTO CYLINDER → FIRE ─────────────────────────
+function onBulletClick(playerIdx, itemEl) {
+  if (bulletAnimating) return;
+  bulletAnimating = true;
+  itemEl.classList.add('firing');
+
+  const svgEl = itemEl.querySelector('svg');
+  const sr = svgEl.getBoundingClientRect();
+  const startX = sr.left + sr.width / 2;
+  const startY = sr.top  + sr.height / 2;
+
+  // Target: the top chamber (12 o'clock) of the cylinder on canvas
+  const gc = document.getElementById('gun-canvas');
+  const cr = gc.getBoundingClientRect();
+  const sx = cr.width  / 420;
+  const sy = cr.height / 520;
+  // Cylinder center is at canvas coords (210, 165), chamber radius 68
+  const cylScreenX = cr.left + 210 * sx;
+  const cylScreenY = cr.top  + 165 * sy;
+  const chamR = 68 * Math.min(sx, sy);
+  const ang = gunCylAngle - Math.PI / 2;
+  const targetX = cylScreenX + Math.cos(ang) * chamR;
+  const targetY = cylScreenY + Math.sin(ang) * chamR;
+
+  // Spawn flying bullet
+  const bW = 24, bH = Math.round(24 * 2.2);
+  const fb = document.createElement('div');
+  fb.className = 'flying-bullet';
+  const travelAng = Math.atan2(targetY - startY, targetX - startX) * 180 / Math.PI + 90;
+  fb.style.cssText = `width:${bW}px;height:${bH}px;left:${startX-bW/2}px;top:${startY-bH/2}px;transform:rotate(${travelAng}deg);`;
+  fb.innerHTML = makeBulletSVG(bW);
+  document.getElementById('bullets-container').appendChild(fb);
+
+  // Hide source bullet
+  itemEl.classList.add('used');
+
+  // Animate toward cylinder
+  requestAnimationFrame(() => {
+    fb.style.transition = 'left .5s cubic-bezier(.4,0,.2,1), top .5s cubic-bezier(.4,0,.2,1)';
+    fb.style.left = (targetX - bW/2) + 'px';
+    fb.style.top  = (targetY - bH/2) + 'px';
+  });
+
+  setTimeout(() => {
+    fb.remove();
+    chamberLoaded[0] = true;
+
+    // Cylinder snap: 1/6 turn
+    const t0 = performance.now();
+    const a0 = gunCylAngle, a1 = gunCylAngle + Math.PI*2/6;
+    if (gunAnimFrame) { cancelAnimationFrame(gunAnimFrame); gunAnimFrame = null; }
+    function snap(now) {
+      const p = Math.min((now-t0)/260, 1);
+      const e = p<.5 ? 2*p*p : -1+(4-2*p)*p;
+      gunCylAngle = a0 + (a1-a0)*e;
+      drawRevolverFace(gunCylAngle, 0, chamberLoaded);
+      if (p < 1) { gunAnimFrame = requestAnimationFrame(snap); return; }
+      gunCylAngle = a1;
+      animateGun();
+      // Fire
+      setTimeout(() => {
+        muzzleFlashAlpha = 1;
+        setTimeout(() => {
+          const ix = 25 + Math.random()*50;
+          const iy = window.innerHeight*(0.3+Math.random()*0.4);
+          drawCrackScreen(ix, iy);
+          const ov = document.getElementById('crack-overlay');
+          ov.style.opacity = '1'; ov.style.pointerEvents = 'all';
+          setTimeout(() => showCarteReveal(playerIdx), 640);
+        }, 80);
+      }, 280);
+    }
+    gunAnimFrame = requestAnimationFrame(snap);
+  }, 540);
+}
+
+function showRouletteForPlayer() {
+  document.getElementById('carte-reveal').classList.remove('visible');
+  document.getElementById('bullets-scene').style.display = 'flex';
+  const crack = document.getElementById('crack-overlay');
+  crack.style.opacity = '0'; crack.style.pointerEvents = 'none';
+  document.getElementById('bullets-container').innerHTML = '';
+  bulletAnimating = false;
+  chamberLoaded = new Array(6).fill(false);
+  if (!gunAnimFrame) {
+    const gc = document.getElementById('gun-canvas');
+    const maxH = Math.floor(window.innerHeight * 0.52);
+    const maxW = Math.floor(window.innerWidth * 0.88);
+    const ratio = 420/520;
+    const cH = Math.min(maxH, Math.floor(maxW/ratio));
+    gc.style.width  = Math.floor(cH*ratio) + 'px';
+    gc.style.height = cH + 'px';
+    gc.width = 420; gc.height = 520;
+    animateGun();
+  }
+}
+
+window.triggerGun = function() {};
+
+function getPersoImgHtml(perso, size) {
+  const em = perso.genre === 'M' ? '🕵️' : '🕵️‍♀️';
+  const imgSrc = `scenarios/${state.scenario.code}/${perso.image}`;
+  return `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;filter:sepia(0.3)" onerror="this.parentElement.innerHTML='${em}'" alt="${perso.nom.fr}"/>`;
+}
+
+function showCarteReveal(playerIdx) {
+  const idx = playerIdx !== undefined ? playerIdx : state.currentDistribIndex;
+  state.currentDistribIndex = idx;
+  const assigned = state.personnagesAssignes[idx];
+  const perso = assigned.perso;
+  const L = state.langue;
+  const crack = document.getElementById('crack-overlay');
+  crack.style.transition = 'opacity 0.5s'; crack.style.opacity = '0';
+  setTimeout(() => { crack.style.pointerEvents = 'none'; }, 500);
+  document.getElementById('carte-img-wrap').innerHTML = getPersoImgHtml(perso, 'big');
+  document.getElementById('carte-nom').textContent  = perso.nom[L];
+  document.getElementById('carte-desc').textContent = perso.description[L];
+  const isLast = idx === state.personnagesAssignes.length - 1;
+  document.getElementById('txt-btn-next').textContent = isLast ? t('btnLastNext') : t('btnNext');
+  document.getElementById('bullets-scene').style.display = 'none';
+  document.getElementById('carte-reveal').classList.add('visible');
+  setTimeout(() => drawGlassCracks(), 80);
+}
+
+window.nextPlayer = function() {
+  const remaining = document.querySelectorAll('.bullet-item:not(.used)').length;
+  if (remaining === 0) { startJeu(); return; }
+  document.getElementById('carte-reveal').classList.remove('visible');
+  document.getElementById('bullets-scene').style.display = 'flex';
+  document.getElementById('bullets-container').innerHTML = '';
+  const crack = document.getElementById('crack-overlay');
+  crack.style.transition = 'opacity 0.3s'; crack.style.opacity = '0'; crack.style.pointerEvents = 'none';
+  bulletAnimating = false;
+  chamberLoaded = new Array(6).fill(false);
+};
+
+function startJeu() {
+  goTo('screen-jeu');
+  renderCartesGrid();
+  renderHints();
+  updateJeuHeader();
+  startHintTimer();
+}
+
+function updateJeuHeader() {
+  const v = state.scenario.versions[state.versionActive];
+  document.getElementById('jeu-titre-text').textContent = v.titre[state.langue];
+  document.getElementById('jeu-round-text').textContent = `${t('round')} ${state.round}`;
+}
+
+function renderCartesGrid() {
+  const grid = document.getElementById('cartes-grid');
+  grid.innerHTML = '';
+  state.personnagesAssignes.forEach((assigned, i) => {
+    const perso = assigned.perso;
+    const eliminated = state.joueursElimines.includes(i);
+    const silencieux = state.joueursInnocentesSilencieux.includes(i);
+    const masque = eliminated || silencieux; // les deux types disparaissent de la même façon
+    const card = document.createElement('div');
+    card.className = `mini-carte${masque ? ' eliminated' : ''}`;
+    card.onclick = () => !masque && openModal(i);
+    card.innerHTML = `
+      <div class="mini-carte-img">${getPersoImgHtml(perso, 'mini')}</div>
+      <div class="mini-carte-nom">${perso.nom[state.langue]}</div>
+      <div class="mini-carte-prenom">${assigned.prenom}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function getAllHints() {
+  const v = state.scenario.versions[state.versionActive];
+  const L = state.langue;
+  const all = [
+    ...v.hints.communs.map(h => h[L]),
+    ...v.hints.specifiques.map(h => h[L])
+  ];
+  return all;
+}
+
+function renderHints() {
+  const list = document.getElementById('hints-list');
+  const counter = document.getElementById('hints-counter');
+  const allHints = getAllHints();
+
+  if (state.hintsReveles.length === 0) {
+    list.innerHTML = `<div style="font-family:var(--font-body);font-style:italic;font-size:12px;color:var(--text-muted);text-align:center;padding:8px">${t('noHints')}</div>`;
+  } else {
+    list.innerHTML = '';
+    state.hintsReveles.forEach(h => {
+      const item = document.createElement('div');
+      item.className = 'hint-item';
+      item.textContent = h;
+      list.appendChild(item);
+    });
+    list.scrollTop = list.scrollHeight;
+  }
+  counter.textContent = `${state.hintsReveles.length} / ${allHints.length}`;
+}
+
+window.revealNextHint = function() {
+  const allHints = getAllHints();
+  if (state.hintsReveles.length >= allHints.length) return;
+  const next = allHints[state.hintsReveles.length];
+  state.hintsReveles.push(next);
+  renderHints();
+  resetHintTimer();
+};
+
+function startHintTimer() {
+  state.hintTimeLeft = 600;
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    state.hintTimeLeft--;
+    updateHintTimer();
+    if (state.hintTimeLeft <= 0) {
+      revealNextHint();
+    }
+  }, 1000);
+}
+
+function resetHintTimer() {
+  state.hintTimeLeft = 600;
+  updateHintTimer();
+}
+
+function updateHintTimer() {
+  const el = document.getElementById('hint-timer');
+  if (!el) return;
+  const m = Math.floor(state.hintTimeLeft / 60);
+  const s = state.hintTimeLeft % 60;
+  el.textContent = `${t('hintTimerLabel')} ${m}:${s.toString().padStart(2,'0')}`;
+}
+
+/* ======================================================
+   MODAL
+====================================================== */
+window.openModal = function(idx) {
+  const assigned = state.personnagesAssignes[idx];
+  const perso = assigned.perso;
+  const L = state.langue;
+  document.getElementById('modal-img').innerHTML = getPersoImgHtml(perso, 'modal');
+  document.getElementById('modal-nom').textContent = perso.nom[L];
+  document.getElementById('modal-desc').textContent = perso.description[L];
+  document.getElementById('modal-overlay').classList.add('active');
+};
+window.closeModal = function() {
+  document.getElementById('modal-overlay').classList.remove('active');
+};
+
+/* ======================================================
+   SCREEN 5 — ÉLIMINATION
+====================================================== */
+window.goToElimination = function() {
+  goTo('screen-elimination');
+  renderSuspectsGrid();
+};
+
+function renderSuspectsGrid() {
+  const grid = document.getElementById('suspects-grid');
+  grid.innerHTML = '';
+  state.personnagesAssignes.forEach((assigned, i) => {
+    if (state.joueursElimines.includes(i)) return;
+    if (state.joueursInnocentesSilencieux.includes(i)) return;
+    const perso = assigned.perso;
+    const card = document.createElement('div');
+    card.className = 'suspect-carte';
+    card.onclick = () => designateSuspect(i);
+    card.innerHTML = `
+      <div class="suspect-carte-img">${getPersoImgHtml(perso, 'suspect')}</div>
+      <div class="suspect-nom">${perso.nom[state.langue]}</div>
+      <div class="suspect-prenom">${assigned.prenom}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function designateSuspect(idx) {
+  state.flipTarget = idx;
+  state.flipPhase = 'initial';
+  showFlipOverlay(idx);
+}
+
+function showFlipOverlay(idx) {
+  const assigned = state.personnagesAssignes[idx];
+  const perso = assigned.perso;
+  const L = state.langue;
+
+  // Setup front
+  document.getElementById('flip-front-img').innerHTML = getPersoImgHtml(perso, 'flip');
+  document.getElementById('flip-front-nom').textContent = perso.nom[L];
+
+  // Reset flip
+  document.getElementById('flip-card-inner').classList.remove('flipped');
+  document.getElementById('flip-result-icon').textContent = '';
+  document.getElementById('flip-result-text').textContent = '';
+  document.getElementById('flip-result-sub').textContent = '';
+  document.getElementById('flip-continue-btn').style.display = 'none';
+  document.getElementById('flip-tap-hint').style.display = 'block';
+
+  document.getElementById('flip-overlay').classList.add('active');
+  state.flipPhase = 'waiting';
+}
+
+window.handleFlipClick = function() {
+  if (state.flipPhase !== 'waiting') return;
+  state.flipPhase = 'revealed';
+
+  const idx = state.flipTarget;
+  const assigned = state.personnagesAssignes[idx];
+  const perso = assigned.perso;
+  const v = state.scenario.versions[state.versionActive];
+  const isMafioso = perso.id === v.mafioso;
+  const tooEarly = state.round < state.minRounds;
+
+  const back = document.getElementById('flip-back');
+  back.className = 'flip-back';
+
+  if (isMafioso && !tooEarly) {
+    // VRAI MAFIOSO — fin de partie
+    back.classList.add('mafioso');
+    document.getElementById('flip-result-icon').textContent = '🔫';
+    document.getElementById('flip-result-text').className = 'flip-result-text mafioso';
+    document.getElementById('flip-result-text').textContent = t('flipMafiosoTitle');
+    document.getElementById('flip-result-sub').textContent = t('flipMafiosoSub');
+    document.getElementById('flip-continue-btn').textContent = t('btnContinue');
+    document.getElementById('flip-continue-btn').style.display = 'block';
+    state.flipPhase = 'mafioso_end';
+  } else if (isMafioso && tooEarly) {
+    // Mafioso trouvé trop tôt → switch version
+    back.classList.add('innocent');
+    document.getElementById('flip-result-icon').textContent = '⚖️';
+    document.getElementById('flip-result-text').className = 'flip-result-text innocent';
+    document.getElementById('flip-result-text').textContent = t('flipTooEarlyTitle');
+    document.getElementById('flip-result-sub').textContent = t('flipTooEarlySub');
+    document.getElementById('flip-continue-btn').textContent = t('btnContinue');
+    document.getElementById('flip-continue-btn').style.display = 'block';
+    state.flipPhase = 'too_early';
+  } else {
+    // Innocent
+    back.classList.add('innocent');
+    document.getElementById('flip-result-icon').textContent = '🕊️';
+    document.getElementById('flip-result-text').className = 'flip-result-text innocent';
+    document.getElementById('flip-result-text').textContent = t('flipInnocentTitle');
+    document.getElementById('flip-result-sub').textContent = t('flipInnocentSub');
+    document.getElementById('flip-continue-btn').textContent = t('btnContinue');
+    document.getElementById('flip-continue-btn').style.display = 'block';
+    state.flipPhase = 'innocent';
+  }
+
+  document.getElementById('flip-tap-hint').style.display = 'none';
+  document.getElementById('flip-card-inner').classList.add('flipped');
+  updateDevPanel();
+};
+
+window.afterFlip = function() {
+  const phase = state.flipPhase;
+  document.getElementById('flip-overlay').classList.remove('active');
+
+  if (phase === 'mafioso_end') {
+    showRevélation();
+  } else if (phase === 'too_early') {
+    // Switch version silencieusement
+    if (state.versionActive < 2) {
+      state.versionActive++;
+      // Garder seulement les hints communs déjà révélés, vider les spécifiques
+      const newV = state.scenario.versions[state.versionActive];
+      const newCommuns = newV.hints.communs.map(h => h[state.langue]);
+      state.hintsReveles = state.hintsReveles.filter(h => newCommuns.includes(h));
+    }
+    // Masquer la carte comme un innocent — sans révéler qu'il était mafioso
+    state.joueursInnocentesSilencieux.push(state.flipTarget);
+    state.round++;
+    goTo('screen-jeu');
+    renderCartesGrid();
+    renderHints();
+    updateJeuHeader();
+    updateDevPanel();
+  } else if (phase === 'innocent') {
+    state.joueursElimines.push(state.flipTarget);
+    state.round++;
+    goTo('screen-jeu');
+    renderCartesGrid();
+    renderHints();
+    updateJeuHeader();
+    updateDevPanel();
+  }
+};
+
+/* ======================================================
+   SCREEN 6 — RÉVÉLATION
+====================================================== */
+function showRevélation() {
+  const v = state.scenario.versions[state.versionActive];
+  const L = state.langue;
+
+  // Find mafioso joueur
+  const mafiosoAssigned = state.personnagesAssignes.find(a => a.perso.id === v.mafioso);
+  const mafiosoPerso = mafiosoAssigned?.perso;
+
+  // Portrait
+  const portrait = document.getElementById('mafioso-portrait');
+  if (mafiosoPerso) {
+    portrait.innerHTML = getPersoImgHtml(mafiosoPerso, 'portrait');
+  }
+  document.getElementById('mafioso-name-reveal').textContent = mafiosoPerso?.nom[L] || '';
+  document.getElementById('verite-text').textContent = v.verite[L];
+  document.getElementById('recap-rounds').textContent = `${state.round} ${t('roundLabel')} · ${state.joueursElimines.length} ${t('eliminatedLabel')}`;
+
+  goTo('screen-revelation');
+}
+
+/* ======================================================
+   RESET
+====================================================== */
+window.resetGame = function() {
+  clearInterval(state.timerInterval);
+  state.scenario = null;
+  state.versionActive = 0;
+  state.joueurs = [];
+  state.personnagesAssignes = [];
+  state.round = 1;
+  state.hintsReveles = [];
+  state.joueursElimines = [];
+  state.joueursInnocentesSilencieux = [];
+  state.currentDistribIndex = 0;
+  document.getElementById('code-input').value = '';
+  document.getElementById('code-error').textContent = '';
+  goTo('screen-accueil');
+};
+
+/* ======================================================
+   DEV PANEL
+====================================================== */
+function devMsg(msg, color) {
+  const el = document.getElementById('dev-msg');
+  if (el) { el.style.color = color || '#cc4444'; el.textContent = msg; }
+}
+
+function updateDevPanel() {
+  const el = document.getElementById('dev-state');
+  if (!el || !state.scenario) return;
+  const v = state.scenario.versions[state.versionActive];
+  const mafiosoPerso = state.scenario.personnages.find(p => p.id === v.mafioso);
+  const mafiosoAssigned = state.personnagesAssignes.find(a => a.perso.id === v.mafioso);
+  el.innerHTML = `
+    <span style="color:#c9a84c">Version active:</span> V${state.versionActive + 1}  &nbsp;
+    <span style="color:#c9a84c">Mafioso:</span> <span style="color:#cc2222">${mafiosoPerso?.nom?.fr || '?'} ${mafiosoAssigned ? '(Joueur: ' + mafiosoAssigned.prenom + ')' : '⚠ non assigné'}</span>  &nbsp;
+    <span style="color:#c9a84c">Round:</span> ${state.round}  &nbsp;
+    <span style="color:#c9a84c">minRounds:</span> ${state.minRounds}  &nbsp;
+    <span style="color:#c9a84c">tooEarly?:</span> <span style="color:${state.round < state.minRounds ? '#cc2222' : '#44cc44'}">${state.round < state.minRounds ? 'OUI (basculement actif)' : 'NON (fin acceptée)'}</span>  &nbsp;
+    <span style="color:#c9a84c">Hints révélés:</span> ${state.hintsReveles.length}  &nbsp;
+    <span style="color:#c9a84c">Éliminés:</span> ${state.joueursElimines.length}
+  `;
+}
+
+window.toggleDevPanel = function() {
+  const panel = document.getElementById('dev-panel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  updateDevPanel();
+};
+
+window.devRevealMafioso = function() {
+  if (!state.scenario) { devMsg('Aucune partie en cours'); return; }
+  const lines = state.scenario.versions.map((v, i) => {
+    const perso = state.scenario.personnages.find(p => p.id === v.mafioso);
+    const assigned = state.personnagesAssignes.find(a => a.perso?.id === v.mafioso);
+    const active = i === state.versionActive ? ' ◀ ACTIF' : '';
+    const assignedTxt = assigned ? `Joueur: ${assigned.prenom}` : '⚠ NON ASSIGNÉ';
+    return `V${i+1}: ${perso?.nom?.fr} (${assignedTxt})${active}`;
+  }).join(' | ');
+  devMsg(lines, '#44cc44');
+  updateDevPanel();
+};
+
+window.devForceSwitch = function() {
+  if (!state.scenario) { devMsg('Aucune partie en cours'); return; }
+  if (state.versionActive >= 2) { devMsg('Déjà à la version V3, impossible de switcher'); return; }
+  state.versionActive++;
+  const newV = state.scenario.versions[state.versionActive];
+  const newCommuns = newV.hints.communs.map(h => h[state.langue]);
+  state.hintsReveles = state.hintsReveles.filter(h => newCommuns.includes(h));
+  renderCartesGrid();
+  renderHints();
+  updateJeuHeader();
+  updateDevPanel();
+  devMsg(`Basculé vers V${state.versionActive+1} — nouveau mafioso: ${state.scenario.personnages.find(p=>p.id===newV.mafioso)?.nom?.fr}`, '#44cc44');
+};
+
+window.devAddRound = function() {
+  state.round++;
+  updateJeuHeader();
+  updateDevPanel();
+  devMsg(`Round forcé à ${state.round}. tooEarly = ${state.round < state.minRounds}`, '#44cc44');
+};
+
+window.devRevealHint = function() {
+  if (!state.scenario) { devMsg('Aucune partie en cours'); return; }
+  revealNextHint();
+  updateDevPanel();
+  devMsg('Hint révélé immédiatement', '#44cc44');
+};
+
+window.devSkipToElim = function() {
+  if (!state.scenario) { devMsg('Aucune partie en cours'); return; }
+  updateDevPanel();
+  goToElimination();
+};
+
+window.devForceEnd = function() {
+  if (!state.scenario) { devMsg('Aucune partie en cours'); return; }
+  showRevélation();
+};
+
+window.devSetMinRounds1 = function() {
+  state.minRounds = 1;
+  updateDevPanel();
+  devMsg('minRounds = 1 → Le premier mafioso trouvé termine la partie directement', '#cc9922');
+};
+
+window.devLogState = function() {
+  console.log('=== OMERTA STATE ===', JSON.parse(JSON.stringify(state)));
+  devMsg('État loggé dans la console (F12)', '#44cc44');
+};
+
+/* ======================================================
+   CANVAS — BLOOD STAINS (drawn once on load)
+====================================================== */
+
+// ─── REVOLVER VARS ─────────────────────────────────────────────────────────
+let gunCylAngle   = 0;
+let gunAnimFrame  = null;
+let muzzleFlashAlpha = 0;
+let chamberLoaded = [];
+
+function rrect(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+// ─── DRAW FULL REVOLVER (front view, 3D shading) — canvas 420×520 ─────────
+function drawRevolverFace(cylAngle, flashAlpha, loadedChambers) {
+  const canvas = document.getElementById('gun-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = 420, H = 520;
+  if (canvas.width !== W || canvas.height !== H) { canvas.width=W; canvas.height=H; }
+  ctx.clearRect(0,0,W,H);
+
+  // helpers
+  function lg(x1,y1,x2,y2,stops){
+    const g=ctx.createLinearGradient(x1,y1,x2,y2);
+    stops.forEach(([t,c])=>g.addColorStop(t,c)); return g;
+  }
+  function rg(x,y,r0,r1,stops){
+    const g=ctx.createRadialGradient(x,y,r0,x,y,r1);
+    stops.forEach(([t,c])=>g.addColorStop(t,c)); return g;
+  }
+
+  const CX=210, CY=165; // cylinder center
+
+  // ── 1. DROP SHADOW under whole gun ──
+  ctx.save();
+  ctx.filter='blur(18px)';
+  ctx.globalAlpha=0.55;
+  ctx.fillStyle='#000';
+  ctx.beginPath(); ctx.ellipse(CX+8,480,130,18,0,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // ── 2. GRIP (wood, 3D rounded) ──
+  {
+    const gPath=()=>{
+      ctx.beginPath();
+      ctx.moveTo(172,310); ctx.lineTo(248,310);
+      ctx.quadraticCurveTo(262,318,265,345);
+      ctx.quadraticCurveTo(270,400,258,455);
+      ctx.quadraticCurveTo(248,490,232,500);
+      ctx.lineTo(198,500);
+      ctx.quadraticCurveTo(178,492,170,458);
+      ctx.quadraticCurveTo(158,402,158,348);
+      ctx.quadraticCurveTo(158,318,172,310);
+      ctx.closePath();
+    };
+    gPath();
+    // Base wood fill
+    ctx.fillStyle=lg(158,310,265,500,[[0,'#6a4020'],[0.3,'#3a2010'],[0.7,'#1e1008'],[1,'#0e0804']]);
+    ctx.fill();
+    // Wood grain clipped
+    ctx.save(); gPath(); ctx.clip();
+    ctx.strokeStyle='rgba(20,10,2,0.45)'; ctx.lineWidth=1.2;
+    for(let i=0;i<20;i++){ctx.beginPath();ctx.moveTo(148+i*8,305);ctx.lineTo(145+i*8,505);ctx.stroke();}
+    ctx.strokeStyle='rgba(255,170,60,0.07)'; ctx.lineWidth=0.7;
+    for(let j=0;j<14;j++){ctx.beginPath();ctx.moveTo(155,325+j*13);ctx.lineTo(270,335+j*11);ctx.stroke();}
+    ctx.restore();
+    // Left bevel (dark)
+    ctx.fillStyle='rgba(0,0,0,0.35)';
+    ctx.beginPath(); ctx.moveTo(158,310); ctx.lineTo(175,310); ctx.lineTo(168,500); ctx.lineTo(158,458); ctx.closePath(); ctx.fill();
+    // Right highlight
+    ctx.fillStyle='rgba(255,180,80,0.09)';
+    ctx.beginPath(); ctx.moveTo(248,310); ctx.lineTo(265,318); ctx.lineTo(258,455); ctx.lineTo(245,500); ctx.closePath(); ctx.fill();
+    // Bottom cap
+    ctx.beginPath(); ctx.ellipse(215,500,24,7,0,0,Math.PI*2);
+    ctx.fillStyle=lg(191,500,239,500,[[0,'#2a1808'],[0.5,'#6a4820'],[1,'#2a1808']]); ctx.fill();
+    ctx.strokeStyle='#8a6030'; ctx.lineWidth=0.8; ctx.stroke();
+    // Gold inlay
+    ctx.beginPath(); ctx.moveTo(210,435);ctx.lineTo(218,447);ctx.lineTo(210,459);ctx.lineTo(202,447);ctx.closePath();
+    ctx.strokeStyle='rgba(212,168,67,0.55)'; ctx.lineWidth=1; ctx.stroke();
+  }
+
+  // ── 3. TRIGGER GUARD ──
+  {
+    ctx.beginPath();
+    ctx.moveTo(182,308); ctx.quadraticCurveTo(162,310,153,338);
+    ctx.quadraticCurveTo(144,368,152,392); ctx.quadraticCurveTo(162,415,178,410);
+    ctx.quadraticCurveTo(195,406,195,385); ctx.lineTo(195,315); ctx.closePath();
+    ctx.fillStyle=lg(144,308,195,415,[[0,'#2e2818'],[0.5,'#1c1810'],[1,'#0e0c08']]); ctx.fill();
+    ctx.strokeStyle='#5a4a28'; ctx.lineWidth=1.5; ctx.stroke();
+    // Inner shine
+    ctx.beginPath(); ctx.moveTo(155,338); ctx.quadraticCurveTo(148,362,155,385);
+    ctx.strokeStyle='rgba(180,160,80,0.1)'; ctx.lineWidth=2; ctx.stroke();
+    // Trigger
+    ctx.beginPath(); ctx.moveTo(183,322);ctx.lineTo(190,330);ctx.lineTo(187,378);ctx.lineTo(180,376);ctx.closePath();
+    ctx.fillStyle=lg(180,322,190,378,[[0,'#f0d050'],[0.5,'#a07828'],[1,'#604010']]); ctx.fill();
+    ctx.strokeStyle='rgba(212,168,67,0.4)'; ctx.lineWidth=0.5; ctx.stroke();
+  }
+
+  // ── 4. FRAME BODY (steel disk around cylinder) ──
+  {
+    // Main frame disc
+    ctx.beginPath(); ctx.arc(CX,CY,140,0,Math.PI*2);
+    ctx.fillStyle=rg(CX-45,CY-45,8,145,[[0,'#7a7260'],[0.35,'#4a4840'],[0.72,'#282620'],[1,'#121010']]);
+    ctx.fill();
+    // Bevel outer
+    ctx.beginPath(); ctx.arc(CX,CY,140,0,Math.PI*2);
+    ctx.strokeStyle='#7a6a3a'; ctx.lineWidth=3.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX,CY,137,0,Math.PI*2);
+    ctx.strokeStyle='rgba(255,220,130,0.14)'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX,CY,138,0,Math.PI*2);
+    ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=2.5; ctx.stroke();
+    // Gold engraving ring
+    [122,115].forEach((r,i)=>{
+      ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(212,168,67,${0.15+i*0.06})`; ctx.lineWidth=0.8; ctx.stroke();
+    });
+    // Radial decorative lines
+    ctx.save(); ctx.globalAlpha=0.15;
+    for(let i=0;i<18;i++){
+      const a=(i/18)*Math.PI*2;
+      ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*110,CY+Math.sin(a)*110);
+      ctx.lineTo(CX+Math.cos(a)*124,CY+Math.sin(a)*124);
+      ctx.strokeStyle='#d4a843'; ctx.lineWidth=1.1; ctx.stroke();
+    }
+    ctx.restore();
+    // Inner frame recess
+    ctx.beginPath(); ctx.arc(CX,CY,104,0,Math.PI*2);
+    ctx.fillStyle=rg(CX+18,CY-18,4,108,[[0,'#302e26'],[0.5,'#1c1a14'],[1,'#0c0a08']]); ctx.fill();
+    ctx.beginPath(); ctx.arc(CX,CY,104,0,Math.PI*2);
+    ctx.strokeStyle='#4a4232'; ctx.lineWidth=1.2; ctx.stroke();
+    // Top highlight arc
+    ctx.beginPath(); ctx.arc(CX,CY,136,Math.PI*1.1,Math.PI*1.9);
+    ctx.strokeStyle='rgba(255,230,150,0.08)'; ctx.lineWidth=5; ctx.stroke();
+  }
+
+  // ── 5. HAMMER (top) ──
+  {
+    // Spur
+    ctx.beginPath(); ctx.moveTo(CX-16,CY-137); ctx.lineTo(CX+16,CY-137);
+    ctx.lineTo(CX+12,CY-162); ctx.lineTo(CX-12,CY-162); ctx.closePath();
+    ctx.fillStyle=lg(CX-16,CY-162,CX+16,CY-137,[[0,'#d4a843'],[0.5,'#8a6020'],[1,'#4a3010']]);
+    ctx.fill(); ctx.strokeStyle='#c09030'; ctx.lineWidth=1; ctx.stroke();
+    // Checkering on spur
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(CX-16,CY-137);ctx.lineTo(CX+16,CY-137);ctx.lineTo(CX+12,CY-162);ctx.lineTo(CX-12,CY-162);ctx.closePath();ctx.clip();
+    ctx.strokeStyle='rgba(0,0,0,0.4)'; ctx.lineWidth=0.7;
+    for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(CX-15+i*4,CY-162);ctx.lineTo(CX-15+i*4,CY-137);ctx.stroke();}
+    for(let j=0;j<5;j++){ctx.beginPath();ctx.moveTo(CX-16,CY-159+j*5);ctx.lineTo(CX+16,CY-159+j*5);ctx.stroke();}
+    ctx.restore();
+    // Body
+    ctx.beginPath(); ctx.moveTo(CX-14,CY-136); ctx.lineTo(CX+14,CY-136); ctx.lineTo(CX+12,CY-108); ctx.lineTo(CX-12,CY-108); ctx.closePath();
+    ctx.fillStyle=rg(CX,CY-136,2,24,[[0,'#4a4838'],[0.5,'#282620'],[1,'#141210']]); ctx.fill();
+    ctx.strokeStyle='#6a6040'; ctx.lineWidth=0.8; ctx.stroke();
+    // Highlight on hammer
+    ctx.beginPath(); ctx.moveTo(CX-12,CY-134); ctx.lineTo(CX,CY-134); ctx.lineTo(CX-1,CY-110); ctx.lineTo(CX-11,CY-110); ctx.closePath();
+    ctx.fillStyle='rgba(255,220,120,0.07)'; ctx.fill();
+  }
+
+  // ── 6. EJECTOR ROD (bottom, 6 o'clock) ──
+  {
+    ctx.beginPath(); ctx.moveTo(CX-11,CY+107); ctx.lineTo(CX+11,CY+107);
+    ctx.lineTo(CX+9,CY+140); ctx.lineTo(CX-9,CY+140); ctx.closePath();
+    ctx.fillStyle=lg(CX-11,CY+107,CX+11,CY+107,[[0,'#1a1810'],[0.5,'#4a4838'],[1,'#1a1810']]); ctx.fill();
+    ctx.strokeStyle='#5a5030'; ctx.lineWidth=0.9; ctx.stroke();
+    // Knob
+    ctx.beginPath(); ctx.ellipse(CX,CY+142,9,5,0,0,Math.PI*2);
+    ctx.fillStyle=rg(CX-2,CY+140,1,9,[[0,'#8a7a50'],[0.5,'#4a4030'],[1,'#1a1810']]); ctx.fill();
+    ctx.strokeStyle='#d4a843'; ctx.lineWidth=0.7; ctx.stroke();
+  }
+
+  // ── 7. BARREL CONNECTION STUB (top of cylinder to hammer) ──
+  {
+    ctx.beginPath();
+    ctx.moveTo(CX-20,CY-107); ctx.lineTo(CX+20,CY-107);
+    ctx.lineTo(CX+18,CY-140); ctx.lineTo(CX-18,CY-140); ctx.closePath();
+    ctx.fillStyle=lg(CX-20,CY-140,CX+20,CY-140,[[0,'#3a3828'],[0.5,'#5a5845'],[1,'#3a3828']]); ctx.fill();
+    ctx.strokeStyle='#7a6a40'; ctx.lineWidth=1; ctx.stroke();
+    // Front sight
+    ctx.beginPath(); ctx.moveTo(CX-4,CY-140);ctx.lineTo(CX+4,CY-140);ctx.lineTo(CX+3,CY-152);ctx.lineTo(CX-3,CY-152);ctx.closePath();
+    ctx.fillStyle='#d4a843'; ctx.fill(); ctx.strokeStyle='#f0d040'; ctx.lineWidth=0.6; ctx.stroke();
+  }
+
+  // ── 8. CYLINDER (rotating, 3D disc illusion) ──
+  {
+    const NC=6, cylR=96, chamR=18;
+    ctx.save(); ctx.translate(CX,CY); ctx.rotate(cylAngle);
+
+    // Cylinder body
+    ctx.beginPath(); ctx.arc(0,0,cylR,0,Math.PI*2);
+    ctx.fillStyle=rg(-25,-25,5,cylR,[[0,'#6e6a5a'],[0.3,'#484640'],[0.7,'#2a2820'],[1,'#141210']]);
+    ctx.fill();
+    ctx.strokeStyle='#8a7840'; ctx.lineWidth=2.5; ctx.stroke();
+
+    // Top glint arc
+    ctx.beginPath(); ctx.arc(0,0,cylR-2,Math.PI*1.05,Math.PI*1.95);
+    ctx.strokeStyle='rgba(255,230,140,0.12)'; ctx.lineWidth=5; ctx.stroke();
+
+    // Inner recess ring
+    ctx.beginPath(); ctx.arc(0,0,cylR-9,0,Math.PI*2);
+    ctx.strokeStyle='rgba(0,0,0,0.55)'; ctx.lineWidth=4; ctx.stroke();
+
+    // Fluting grooves
+    for(let i=0;i<NC;i++){
+      const a=(i+0.5)/NC*Math.PI*2;
+      const r0=44, r1=cylR-8;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0); ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);
+      ctx.strokeStyle='rgba(0,0,0,0.65)'; ctx.lineWidth=4; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0); ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);
+      ctx.strokeStyle='rgba(140,120,60,0.12)'; ctx.lineWidth=1; ctx.stroke();
+    }
+
+    // 6 CHAMBERS
+    for(let i=0;i<NC;i++){
+      const a=i/NC*Math.PI*2-Math.PI/2;
+      const hx=Math.cos(a)*68, hy=Math.sin(a)*68;
+
+      // Shadow behind chamber
+      ctx.beginPath(); ctx.arc(hx+2,hy+2.5,chamR+3,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,0,0,0.75)'; ctx.fill();
+
+      // Steel rim bevel
+      ctx.beginPath(); ctx.arc(hx,hy,chamR+4,0,Math.PI*2);
+      ctx.fillStyle=rg(hx-6,hy-6,1,chamR+5,[[0,'#6e6040'],[0.4,'#30281a'],[1,'#14120e']]); ctx.fill();
+
+      const loaded = loadedChambers && loadedChambers[i];
+      if(loaded){
+        // Brass casing back
+        ctx.beginPath(); ctx.arc(hx,hy,chamR,0,Math.PI*2);
+        ctx.fillStyle=rg(hx-6,hy-6,1,chamR,[[0,'#f8e870'],[0.25,'#d8a835'],[0.7,'#7a5010'],[1,'#3c2808']]); ctx.fill();
+        // Highlight streak
+        ctx.beginPath(); ctx.arc(hx-5,hy-5,chamR*0.48,0,Math.PI*2);
+        ctx.fillStyle='rgba(255,245,150,0.22)'; ctx.fill();
+        // Primer disc
+        const pg=ctx.createRadialGradient(hx-1,hy-1,0,hx,hy,8);
+        pg.addColorStop(0,'#e8d050'); pg.addColorStop(0.5,'#906015'); pg.addColorStop(1,'#3a2205');
+        ctx.beginPath(); ctx.arc(hx,hy,8,0,Math.PI*2); ctx.fillStyle=pg; ctx.fill();
+        ctx.beginPath(); ctx.arc(hx,hy,8,0,Math.PI*2);
+        ctx.strokeStyle='rgba(220,170,50,0.7)'; ctx.lineWidth=0.9; ctx.stroke();
+        ctx.beginPath(); ctx.arc(hx,hy,2.5,0,Math.PI*2); ctx.fillStyle='#1a1005'; ctx.fill();
+        // Rim ring
+        ctx.beginPath(); ctx.arc(hx,hy,chamR,0,Math.PI*2);
+        ctx.strokeStyle='#e0b840'; ctx.lineWidth=1.8; ctx.stroke();
+      } else {
+        // Dark bore with rifling depth illusion
+        const bg=ctx.createRadialGradient(hx-2,hy-2,0,hx,hy,chamR);
+        bg.addColorStop(0,'#1e1a12'); bg.addColorStop(0.5,'#0a0806'); bg.addColorStop(1,'#030202');
+        ctx.beginPath(); ctx.arc(hx,hy,chamR,0,Math.PI*2); ctx.fillStyle=bg; ctx.fill();
+        ctx.save(); ctx.translate(hx,hy);
+        [4,8,13,17].forEach((r,j)=>{
+          ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+          ctx.strokeStyle=`rgba(60,50,28,${0.52-j*0.09})`; ctx.lineWidth=0.8; ctx.stroke();
+        });
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(hx,hy,chamR,0,Math.PI*2);
+        ctx.strokeStyle='rgba(180,150,60,0.38)'; ctx.lineWidth=1.2; ctx.stroke();
+      }
+    }
+
+    // Center axle pin
+    const pg2=ctx.createRadialGradient(-2,-2,1,0,0,11);
+    pg2.addColorStop(0,'#f0d060'); pg2.addColorStop(0.4,'#c09030'); pg2.addColorStop(1,'#5a3a10');
+    ctx.beginPath(); ctx.arc(0,0,11,0,Math.PI*2); ctx.fillStyle=pg2; ctx.fill();
+    ctx.strokeStyle='#e0c050'; ctx.lineWidth=1.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,4.5,0,Math.PI*2); ctx.fillStyle='#1a1006'; ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.5)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(-3.5,0); ctx.lineTo(3.5,0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,-3.5); ctx.lineTo(0,3.5); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // ── 9. BARREL BORE (center — muzzle face) ──
+  {
+    ctx.beginPath(); ctx.arc(CX,CY,40,0,Math.PI*2);
+    const bo=ctx.createRadialGradient(CX-4,CY-4,2,CX,CY,40);
+    bo.addColorStop(0,'#5a5040'); bo.addColorStop(0.4,'#2a2820'); bo.addColorStop(1,'#0a0806');
+    ctx.fillStyle=bo; ctx.fill();
+    ctx.strokeStyle='#9a8a50'; ctx.lineWidth=2.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX,CY,38,0,Math.PI*2);
+    ctx.strokeStyle='rgba(255,210,80,0.1)'; ctx.lineWidth=1.2; ctx.stroke();
+    const bi=ctx.createRadialGradient(CX-2,CY-2,1,CX,CY,32);
+    bi.addColorStop(0,'#1c1812'); bi.addColorStop(0.5,'#080808'); bi.addColorStop(1,'#000');
+    ctx.beginPath(); ctx.arc(CX,CY,32,0,Math.PI*2); ctx.fillStyle=bi; ctx.fill();
+    [10,17,24,30].forEach((r,i)=>{
+      ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(70,55,25,${0.55-i*0.1})`; ctx.lineWidth=0.9; ctx.stroke();
+    });
+  }
+
+  // ── 10. MUZZLE FLASH ──
+  if(flashAlpha>0){
+    ctx.save(); ctx.globalAlpha=flashAlpha;
+    const fG=ctx.createRadialGradient(CX,CY,0,CX,CY,85);
+    fG.addColorStop(0,'#ffffff'); fG.addColorStop(0.08,'#fff8b0');
+    fG.addColorStop(0.25,'#ffaa00'); fG.addColorStop(0.55,'#ff4400');
+    fG.addColorStop(1,'rgba(255,50,0,0)');
+    ctx.beginPath(); ctx.arc(CX,CY,85,0,Math.PI*2); ctx.fillStyle=fG; ctx.fill();
+    ctx.strokeStyle='#ff9900'; ctx.lineWidth=4; ctx.lineCap='round';
+    for(let r=0;r<10;r++){
+      const ra=(r/10)*Math.PI*2;
+      ctx.beginPath();
+      ctx.moveTo(CX+Math.cos(ra)*22,CY+Math.sin(ra)*22);
+      ctx.lineTo(CX+Math.cos(ra)*95,CY+Math.sin(ra)*95);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+function animateGun() {
+  gunCylAngle += 0.008;
+  if (muzzleFlashAlpha > 0) muzzleFlashAlpha = Math.max(0, muzzleFlashAlpha - 0.06);
+  drawRevolverFace(gunCylAngle, muzzleFlashAlpha, chamberLoaded);
+  gunAnimFrame = requestAnimationFrame(animateGun);
+}
+
+/* ======================================================
+   CANVAS — CRACK SCREEN (fullscreen)
+====================================================== */
+function drawCrackScreen(cx, cy) {
+  const canvas = document.getElementById('crack-overlay');
+  const W = window.innerWidth, H = window.innerHeight;
+  canvas.width = W; canvas.height = H;
+  canvas.style.width = '100%'; canvas.style.height = '100%';
+  const ctx = canvas.getContext('2d');
+
+  // Dark overlay
+  ctx.fillStyle = 'rgba(14,10,6,0.88)';
+  ctx.fillRect(0,0,W,H);
+
+  // Crack line helper — recursive branching
+  function crack(x1,y1,angle,length,width,alpha,depth) {
+    if (depth <= 0 || length < 5) return;
+    const x2 = x1 + Math.cos(angle)*length;
+    const y2 = y1 + Math.sin(angle)*length;
+
+    // Main crack
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+    ctx.lineWidth = width; ctx.lineCap='round'; ctx.stroke();
+
+    // White glint edge on one side
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle = `rgba(255,250,230,${alpha*0.4})`;
+    ctx.lineWidth = width*0.4; ctx.stroke();
+
+    // Branch 1
+    const brA1 = angle + (Math.random()-0.5)*0.8;
+    crack(x2,y2, brA1, length*(0.5+Math.random()*0.4), width*0.7, alpha*0.8, depth-1);
+    // Occasional second branch
+    if (Math.random() > 0.5) {
+      const brA2 = angle + (Math.random()-0.5)*1.2;
+      crack(x2,y2, brA2, length*(0.3+Math.random()*0.3), width*0.5, alpha*0.6, depth-1);
+    }
+  }
+
+  // Glass shard fill between cracks
+  function shard(pts, alpha) {
+    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+    pts.forEach(p => ctx.lineTo(p[0],p[1]));
+    ctx.closePath();
+    const gx = pts.reduce((a,p)=>a+p[0],0)/pts.length;
+    const gy = pts.reduce((a,p)=>a+p[1],0)/pts.length;
+    const shG = ctx.createRadialGradient(gx,gy,0,gx,gy,80);
+    shG.addColorStop(0,`rgba(200,220,255,${alpha*0.15})`);
+    shG.addColorStop(1,`rgba(100,120,160,0)`);
+    ctx.fillStyle = shG; ctx.fill();
+    ctx.strokeStyle = `rgba(220,220,255,${alpha*0.6})`;
+    ctx.lineWidth=0.7; ctx.stroke();
+  }
+
+  // Radiate 14 primary cracks from impact center
+  const numCracks = 14;
+  for (let i = 0; i < numCracks; i++) {
+    const baseAngle = (i / numCracks) * Math.PI * 2 + (Math.random()-0.5)*0.3;
+    const len = Math.min(W,H) * (0.5 + Math.random()*0.6);
+    crack(cx, cy, baseAngle, len, 2.2, 0.9, 4);
+  }
+
+  // Draw shards between adjacent cracks
+  for (let i = 0; i < 8; i++) {
+    const a1 = (i/8)*Math.PI*2, a2 = ((i+1)/8)*Math.PI*2;
+    const r1 = 60 + Math.random()*100, r2 = 60 + Math.random()*100;
+    shard([
+      [cx, cy],
+      [cx+Math.cos(a1)*r1, cy+Math.sin(a1)*r1],
+      [cx+Math.cos((a1+a2)/2)*(r1+40), cy+Math.sin((a1+a2)/2)*(r1+40)],
+      [cx+Math.cos(a2)*r2, cy+Math.sin(a2)*r2],
+    ], 0.4 + Math.random()*0.4);
+  }
+
+  // Impact hole
+  const impG = ctx.createRadialGradient(cx,cy,0,cx,cy,20);
+  impG.addColorStop(0,'rgba(255,250,220,0.95)');
+  impG.addColorStop(0.15,'rgba(200,180,100,0.8)');
+  impG.addColorStop(0.4,'rgba(100,80,40,0.4)');
+  impG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.beginPath(); ctx.arc(cx,cy,20,0,Math.PI*2);
+  ctx.fillStyle=impG; ctx.fill();
+
+  // Black hole center
+  const holeG = ctx.createRadialGradient(cx,cy,0,cx,cy,10);
+  holeG.addColorStop(0,'rgba(0,0,0,1)');
+  holeG.addColorStop(0.6,'rgba(10,6,2,0.9)');
+  holeG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.beginPath(); ctx.arc(cx,cy,10,0,Math.PI*2);
+  ctx.fillStyle=holeG; ctx.fill();
+
+  // Blood spatter around impact — heavy, dramatic
+  // Large blood pool near impact
+  for(let i=0;i<6;i++){
+    const a=Math.random()*Math.PI*2, d=5+Math.random()*30;
+    const r=8+Math.random()*20;
+    const g2=ctx.createRadialGradient(cx+Math.cos(a)*d,cy+Math.sin(a)*d,0,cx+Math.cos(a)*d,cy+Math.sin(a)*d,r);
+    g2.addColorStop(0,`rgba(140,8,8,0.9)`);
+    g2.addColorStop(0.5,`rgba(90,5,5,0.6)`);
+    g2.addColorStop(1,`rgba(40,2,2,0)`);
+    ctx.beginPath();
+    ctx.ellipse(cx+Math.cos(a)*d, cy+Math.sin(a)*d, r*(0.6+Math.random()*0.8), r*(0.5+Math.random()*0.6), Math.random()*Math.PI, 0, Math.PI*2);
+    ctx.fillStyle=g2; ctx.fill();
+  }
+  // Medium droplets radiating outward
+  for(let i=0;i<40;i++){
+    const a=Math.random()*Math.PI*2, d=20+Math.random()*Math.min(W,H)*0.45;
+    const r=1.5+Math.random()*7;
+    ctx.beginPath();
+    ctx.ellipse(cx+Math.cos(a)*d, cy+Math.sin(a)*d, r, r*(0.3+Math.random()*0.8), a, 0, Math.PI*2);
+    ctx.fillStyle=`rgba(${110+Math.random()*30},${5+Math.random()*8},${5+Math.random()*8},${0.5+Math.random()*0.45})`; ctx.fill();
+  }
+  // Fine spatter streaks
+  for(let i=0;i<25;i++){
+    const a=Math.random()*Math.PI*2;
+    const d1=15+Math.random()*80, d2=d1+10+Math.random()*60;
+    ctx.beginPath();
+    ctx.moveTo(cx+Math.cos(a)*d1, cy+Math.sin(a)*d1);
+    ctx.lineTo(cx+Math.cos(a+0.05)*d2, cy+Math.sin(a+0.05)*d2);
+    ctx.lineWidth=0.5+Math.random()*2;
+    ctx.strokeStyle=`rgba(120,6,6,${0.3+Math.random()*0.4})`;
+    ctx.lineCap='round'; ctx.stroke();
+  }
+  // Blood drips from top of crack impact
+  for(let i=0;i<8;i++){
+    const sx=cx+(Math.random()-0.5)*80;
+    const sy=cy+(Math.random()-0.5)*40;
+    const len=30+Math.random()*120;
+    const w=1+Math.random()*4;
+    const g3=ctx.createLinearGradient(sx,sy,sx+(Math.random()-0.5)*10,sy+len);
+    g3.addColorStop(0,`rgba(110,7,7,0.8)`);
+    g3.addColorStop(0.7,`rgba(80,4,4,0.5)`);
+    g3.addColorStop(1,`rgba(40,2,2,0)`);
+    ctx.beginPath();
+    ctx.moveTo(sx,sy);
+    ctx.quadraticCurveTo(sx+(Math.random()-0.5)*8,sy+len*0.5,sx+(Math.random()-0.5)*6,sy+len);
+    ctx.lineWidth=w; ctx.strokeStyle=g3; ctx.lineCap='round'; ctx.stroke();
+    // Drop at end
+    ctx.beginPath(); ctx.arc(sx+(Math.random()-0.5)*4,sy+len,w*2,0,Math.PI*2);
+    ctx.fillStyle=`rgba(90,5,5,0.6)`; ctx.fill();
+  }
+  // Gold crack tint lines
+  const goldAngles = [Math.PI/5, Math.PI*1.3, Math.PI*1.8];
+  goldAngles.forEach(a => {
+    const len2 = Math.min(W,H)*0.6;
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(a)*len2, cy+Math.sin(a)*len2);
+    ctx.strokeStyle='rgba(212,168,67,0.25)'; ctx.lineWidth=1.5; ctx.stroke();
+  });
+}
+
+/* ======================================================
+   CANVAS — GLASS CARD CRACKS
+====================================================== */
+function drawGlassCracks() {
+  const canvas = document.getElementById('glass-cracks-canvas');
+  if (!canvas) return;
+  const W=200, H=280;
+  canvas.width=W; canvas.height=H;
+  const ctx = canvas.getContext('2d');
+  const cx=100, cy=65; // impact top-center
+
+  function glCrack(x1,y1,angle,len,w,a,depth){
+    if(depth<=0||len<4)return;
+    const x2=x1+Math.cos(angle)*len, y2=y1+Math.sin(angle)*len;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle=`rgba(255,255,255,${a})`; ctx.lineWidth=w; ctx.lineCap='round'; ctx.stroke();
+    // Glint
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle=`rgba(200,220,255,${a*0.3})`; ctx.lineWidth=w*0.3; ctx.stroke();
+    if(depth>1){
+      glCrack(x2,y2,angle+(Math.random()-0.5)*0.9,len*(0.45+Math.random()*0.4),w*0.65,a*0.75,depth-1);
+      if(Math.random()>0.4) glCrack(x2,y2,angle+(Math.random()-0.5)*1.3,len*(0.25+Math.random()*0.3),w*0.45,a*0.55,depth-1);
+    }
+  }
+
+  for(let i=0;i<10;i++){
+    const a=(i/10)*Math.PI*2+(Math.random()-0.5)*0.4;
+    glCrack(cx,cy,a,70+Math.random()*60,1.6,0.85,3);
+  }
+
+  // Concentric ring cracks
+  [12,20,30].forEach((r,i) => {
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(255,255,255,${0.6-i*0.15})`; ctx.lineWidth=0.8; ctx.stroke();
+  });
+
+  // Impact hole
+  const hG=ctx.createRadialGradient(cx,cy,0,cx,cy,12);
+  hG.addColorStop(0,'rgba(255,245,200,0.9)');
+  hG.addColorStop(0.3,'rgba(150,120,60,0.5)');
+  hG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.beginPath(); ctx.arc(cx,cy,12,0,Math.PI*2); ctx.fillStyle=hG; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,5,0,Math.PI*2);
+  ctx.fillStyle='rgba(0,0,0,0.9)'; ctx.fill();
+
+  // Glass glare diagonal
+  const glareG=ctx.createLinearGradient(0,0,W,H*0.4);
+  glareG.addColorStop(0,'rgba(255,255,255,0.08)');
+  glareG.addColorStop(0.3,'rgba(255,255,255,0.03)');
+  glareG.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=glareG; ctx.fillRect(0,0,W,H);
+}
+
+/* ======================================================
+   INIT CANVAS
+====================================================== */
+function initCanvases() {
+  drawBloodCanvas();
+  // Resize blood canvas on window resize
+  window.addEventListener('resize', drawBloodCanvas);
+}
+
+/* ======================================================
+   INIT
+====================================================== */
+updateAllTexts();
+setNbJoueurs(4);
+initCanvases();
+</script>
+</body>
+</html>
